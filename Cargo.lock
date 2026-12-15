@@ -21,17 +21,17 @@ dependencies = [
 
 [[package]]
 name = "actix-cors"
-version = "0.7.2"
+version = "0.7.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2aff07ada3254fc02618cb7850da91dceb23b5dbda53c6676ccbb28ba504f150"
+checksum = "c76a070173c8c68cc33b599cbd8ce2f497d811c8ed91da739a14daeb897397b2"
 dependencies = [
- "actix-utils",
  "actix-web",
  "derive_more",
  "futures-util",
- "log",
+ "impl-more",
  "once_cell",
  "smallvec",
+ "tracing",
 ]
 
 [[package]]
