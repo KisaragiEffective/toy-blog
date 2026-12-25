@@ -83,6 +83,14 @@ jobs:
       run: |
         sudo apt update && sudo apt install gcc-mingw-w64-x86-64
       if: ${{ matrix.target == 'x86_64-pc-windows-gnu' }}
+    - name: Install llvm-mingw for Windows ARM
+      if: ${{ matrix.target == 'aarch64-pc-windows-gnullvm' }}
+      run: |
+        curl --fail --location --retry 3 -o "$RUNNER_TEMP/llvm-mingw.tar.xz" https://github.com/mstorsjo/llvm-mingw/releases/download/20261215/llvm-mingw-20261215-ucrt-ubuntu-22.04-aarch64.tar.xz
+        echo '8285046ceb5fb848bcdb8db2bdaef075725453b128ab339f8d4498140dd62eb5  '"$RUNNER_TEMP/llvm-mingw.tar.xz" | sha256sum --check
+        mkdir -p "$RUNNER_TEMP/llvm-mingw"
+        tar -xJf "$RUNNER_TEMP/llvm-mingw.tar.xz" -C "$RUNNER_TEMP/llvm-mingw" --strip-components=1
+        echo "$RUNNER_TEMP/llvm-mingw/bin" >> "$GITHUB_PATH"
     - name: Install x32 toolchain
       id: setup-x32-linux
       run: |
